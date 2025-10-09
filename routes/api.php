@@ -83,13 +83,13 @@ Route::prefix('v1')->group(function () {
     Route::get('/products/{id}/photos/{serial?}.webp', [ProductController::class, 'streamPhoto'])->name('product.photo.stream');
     
     // Route::get('/equipments', [EquipmentController::class, 'index']);
-    // Route::get('/equipments/{slug}', [EquipmentController::class, 'show']);
+    Route::get('/equipments/{slug}', [EquipmentController::class, 'show']);
     // Route::get('/latest/equipments', [EquipmentController::class, 'latestEquipments']);
-    // Route::get('/{category}/equipments', [EquipmentController::class, 'categoryEquipments']);
-    // Route::get('/equipments/{id}/photos/{serial?}.webp', [EquipmentController::class, 'streamPhoto'])->name('equipment.photo.stream');
+    Route::get('/{category}/equipments', [EquipmentController::class, 'categoryEquipments']);
+    Route::get('/equipments/{id}/photos/{serial?}.webp', [EquipmentController::class, 'streamPhoto'])->name('equipment.photo.stream');
 
-    // Route::get('/blogs', [BlogController::class, 'index']);
-    // Route::get('/blogs/{slug}', [BlogController::class, 'show']);
+    Route::get('/blogs', [BlogController::class, 'index']);
+    Route::get('/blogs/{slug}', [BlogController::class, 'show']);
 
     // Route::get('/gallery', [GalleryController::class, 'index']);
 

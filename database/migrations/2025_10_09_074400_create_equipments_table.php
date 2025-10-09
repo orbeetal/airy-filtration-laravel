@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('slug')->unique();
-            $table->foreignId('category_id')->constrained();
+            $table->foreignId('equipment_category_id')->constrained();
 
             $table->decimal('price', 10, 2)->nullable();
             $table->text('description')->nullable();

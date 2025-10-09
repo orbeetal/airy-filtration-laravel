@@ -20,7 +20,7 @@
                     <thead>
                         <tr class="*:px-3 *:py-2 bg-gray-200">
                             <th class="text-center">SL</th>
-                            <th class="text-left">Category</th>
+                            <th class="text-left">Equipment Category</th>
                             <th class="text-left">Equipment Name</th>
                             <th class="text-center">Action</th>
                         </tr>
@@ -32,7 +32,7 @@
                                 {{ $equipments->firstItem() + $loop->index }}
                             </td>
                             <td class="text-left">
-                                {{ $equipment->category->name ?? '' }}
+                                {{ $equipment->equipmentCategory->name ?? '' }}
                             </td>
                             <td class="text-left">
                                 {{ $equipment->name }}

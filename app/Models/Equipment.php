@@ -13,6 +13,13 @@ class Equipment extends Model
 {
     use HasFactory, HasAuthor, HasHistories;
 
+    const CATEGORIES = [
+        'cleanroom-equipment' => 'Cleanroom Equipment',
+        'hvac-equipment' => 'HVAC Equipment',
+        'filtration-unit' => 'Filtration Unit',
+        'air-purifier' => 'Air Purifier',
+    ];
+
     protected $table = 'equipments';
 
     protected $guarded = [];
@@ -40,8 +47,8 @@ class Equipment extends Model
         );
     }
     
-    public function category()
+    public function equipmentCategory()
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(EquipmentCategory::class);
     }
 }

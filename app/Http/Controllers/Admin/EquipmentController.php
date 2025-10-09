@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Category;
+use App\Models\EquipmentCategory;
 use App\Models\Equipment;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -18,7 +18,7 @@ class EquipmentController extends Controller
     {
         // return
         $equipments = Equipment::query()
-            ->with('category')
+            ->with('equipmentCategory')
             ->latest()
             ->paginate();
 
@@ -33,7 +33,7 @@ class EquipmentController extends Controller
         $equipment = new Equipment();
 
         // return
-        $categories = Category::query()
+        $categories = EquipmentCategory::query()
             ->get([
                 'id',
                 'name'
@@ -83,7 +83,7 @@ class EquipmentController extends Controller
         // return $equipment;
 
         // return
-        $categories = Category::query()
+        $categories = EquipmentCategory::query()
             ->get([
                 'id',
                 'name'
@@ -127,11 +127,12 @@ class EquipmentController extends Controller
             "name" => "required|string",
             "slug" => [
                 'required',
-                Rule::unique('equipments')->ignore($id),
+                Rule::unique('equipments', 'slug')->ignore($id),
             ],
             "price" => "",
-            "category_id" => "required|exists:App\Models\Category,id",
+            "equipment_category_id" => "required|exists:App\Models\EquipmentCategory,id",
             "description" => "",
+            "body" => "",
         ]);
     }
 

@@ -42,7 +42,18 @@
                     <span class="md:text-xl lg:text-2xl">Products</span>
                 </a>
             </div>
-            <!-- <div class="bg-white overflow-hidden shadow-sm rounded-lg">
+            <div class="bg-white overflow-hidden shadow-sm rounded-lg">
+                <a
+                    href="/dashboard/equipment-categories"
+                    class="flex flex-col justify-center gap-4 items-center p-6 text-center"
+                >
+                    <x-icons.solid.cube
+                        class="size-6 md:size-10 lg:size-16 text-brand-primary"
+                    />
+                    <span class="md:text-xl lg:text-2xl">Equipment Categories</span>
+                </a>
+            </div>
+            <div class="bg-white overflow-hidden shadow-sm rounded-lg">
                 <a
                     href="/dashboard/equipments"
                     class="flex flex-col justify-center gap-4 items-center p-6 text-center"
@@ -52,7 +63,7 @@
                     />
                     <span class="md:text-xl lg:text-2xl">Equipments</span>
                 </a>
-            </div> -->
+            </div>
             <div class="bg-white overflow-hidden shadow-sm rounded-lg">
                 <a
                     href="/dashboard/banners"
@@ -64,7 +75,7 @@
                     <span class="md:text-xl lg:text-2xl">Banners</span>
                 </a>
             </div>
-            <!-- <div class="bg-white overflow-hidden shadow-sm rounded-lg">
+            <div class="bg-white overflow-hidden shadow-sm rounded-lg">
                 <a
                     href="/dashboard/blogs"
                     class="flex flex-col justify-center gap-4 items-center p-6 text-center"
@@ -74,7 +85,7 @@
                     />
                     <span class="md:text-xl lg:text-2xl">Blog</span>
                 </a>
-            </div> -->
+            </div>
             <div class="bg-white overflow-hidden shadow-sm rounded-lg">
                 <a
                     href="/dashboard/users"

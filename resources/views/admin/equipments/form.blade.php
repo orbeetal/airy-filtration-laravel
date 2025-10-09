@@ -19,16 +19,16 @@
 
     <!-- Category -->
     <div class="col-span-6">
-        <label for="category_id" class="block text-sm font-medium text-gray-700">Category</label>
-        <select id="category_id" name="category_id" class="mt-1 p-2 w-full border border-gray-300 rounded-md" required>
+        <label for="equipment_category_id" class="block text-sm font-medium text-gray-700">Equipment Category</label>
+        <select id="equipment_category_id" name="equipment_category_id" class="mt-1 p-2 w-full border border-gray-300 rounded-md" required>
             <option value=""> -- Select Category -- </option>
             @foreach($categories as $category)
-            <option value="{{ $category->id }}" @selected((old('category') ?? ($equipment->category_id ?? '')) == $category->id)>
+            <option value="{{ $category->id }}" @selected((old('equipment_category_id') ?? ($equipment->equipment_category_id ?? '')) == $category->id)>
                 {{ $category->name }}
             </option>
             @endforeach
         </select>
-        @error('category_id')
+        @error('equipment_category_id')
         <div class="text-red-500 mt-1">{{ $message }}</div>
         @enderror
     </div>
@@ -75,6 +75,15 @@
     @error('photos')
     <div class="text-red-500 mt-1">{{ $message }}</div>
     @enderror
+
+    <!-- Body -->
+    <div class="col-span-full">
+        <label for="body" class="block text-sm font-medium text-gray-700">Details</label>
+        <x-text-editor name="body" :value="$equipment->body" />
+        @error('body')
+        <div class="text-red-500 mt-1">{{ $message }}</div>
+        @enderror
+    </div>
 </div>
 
 <script>

@@ -21,8 +21,9 @@ class EquipmentResource extends JsonResource
             "photo"         => route('equipment.photo.stream', [$this->id, 1]) . "?v=" . ($banner->updated_at->timestamp ?? time()),
             'keywords'      => $this->whenHas('keywords', $this->keywords ?? ''),
             "description"   => $this->whenHas('description', $this->description ?? ""),
+            "body"          => $this->whenHas('body', $this->body ?? ""),
             // "price"         => $this->price ?? "",
-            "category"      => $this->whenLoaded('category', fn() => CategoryResource::make($this->category)),
+            "category"      => $this->whenLoaded('equipmentCategory', fn() => EquipmentCategoryResource::make($this->equipmentCategory)),
         ];
     }
 }

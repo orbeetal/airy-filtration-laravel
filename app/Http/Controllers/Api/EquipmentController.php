@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CategoryResource;
 use App\Http\Resources\EquipmentResource;
-use App\Models\Category;
 use App\Models\Equipment;
+use App\Models\EquipmentCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -26,11 +26,11 @@ class EquipmentController extends Controller
                     'id', 
                     'slug',
                     'name',
-                    'category_id',
+                    'equipment_category_id',
                     'photos',
                     'description',
                 ])
-                ->with('category')
+                ->with('equipmentCategory')
                 ->skip($skip)
                 ->take($take)
                 ->get();
@@ -61,15 +61,15 @@ class EquipmentController extends Controller
                 'equipments.id', 
                 'equipments.slug',
                 'equipments.name',
-                'equipments.category_id',
+                'equipments.equipment_category_id',
                 'equipments.photos',
                 'equipments.description',
             ])
-            ->with('category')
+            ->with('equipmentCategory')
             ->join(
-                DB::raw('(SELECT category_id, MAX(created_at) as latest_created_at FROM equipments GROUP BY category_id) as latest'),
+                DB::raw('(SELECT equipment_category_id, MAX(created_at) as latest_created_at FROM equipments GROUP BY equipment_category_id) as latest'),
                 function ($join) {
-                    $join->on('equipments.category_id', '=', 'latest.category_id')
+                    $join->on('equipments.equipment_category_id', '=', 'latest.equipment_category_id')
                         ->on('equipments.created_at', '=', 'latest.latest_created_at');
                 }
             )
@@ -85,7 +85,7 @@ class EquipmentController extends Controller
         $skip = (int) ($request->skip ?? 0);
         $take = (int) ($request->take ?? 10);
 
-        $category = Category::query()
+        $category = EquipmentCategory::query()
             ->where('slug', $category_slug)
             ->first();
 
@@ -100,7 +100,7 @@ class EquipmentController extends Controller
         }
 
         $query = Equipment::query()
-            ->where('category_id', $category->id);
+            ->where('equipment_category_id', $category->id);
 
         $total = $query->count();
 
