@@ -108,7 +108,6 @@ class ProductController extends Controller
                     'slug',
                     'name',
                     'category_id',
-                    'industry_id',
                     'photos',
                     'description',
                 ])
