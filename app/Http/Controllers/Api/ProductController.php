@@ -111,7 +111,7 @@ class ProductController extends Controller
                     'photos',
                     'description',
                 ])
-                ->with(['category', 'industry'])
+                ->with(['category', 'industries'])
                 ->skip($skip)
                 ->take($take)
                 ->get();
