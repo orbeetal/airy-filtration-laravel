@@ -24,7 +24,7 @@ class ProductResource extends JsonResource
             "body"          => $this->whenHas('body', $this->body ?? ""),
             // "price"         => $this->price ?? "",
             "category"      => $this->whenLoaded('category', fn() => CategoryResource::make($this->category)),
-            "industry"      => $this->whenLoaded('industry', fn() => IndustryResource::make($this->industry)),
+            "industries"    => $this->whenLoaded('industries', fn() => IndustryResource::collection($this->industries)),
         ];
     }
 }
