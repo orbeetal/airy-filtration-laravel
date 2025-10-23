@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\CategoryResource;
+use App\Http\Resources\EquipmentCategoryResource;
 use App\Http\Resources\EquipmentResource;
 use App\Models\Equipment;
 use App\Models\EquipmentCategory;
@@ -123,7 +123,7 @@ class EquipmentController extends Controller
             'total'     => $total,
             'skip'      => $skip,
             'take'      => $take,
-            'category'  => CategoryResource::make($category),
+            'category'  => EquipmentCategoryResource::make($category),
             'equipments'  => $total ? EquipmentResource::collection($equipments) : [],
         ];
     }

@@ -19,7 +19,7 @@ class EquipmentCategoryResource extends JsonResource
             'name'      => (string) $this->name,
             'slug'      => (string) ($this->slug ?? Str::slug($this->name)),
             'banner'    => $this->image 
-                    ? route('categories.streamImage', $this->id) . "?v=" . ($this->updated_at->timestamp ?? time()) 
+                    ? route('equipment-categories.streamImage', $this->id) . "?v=" . ($this->updated_at->timestamp ?? time()) 
                     : "",
             'description'   => (string) ($this->description ?? ''),
         ];

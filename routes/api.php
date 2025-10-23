@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\BannerController;
 use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CategoryProductController;
+use App\Http\Controllers\Api\EquipmentCategoryController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\EquipmentController;
 use App\Http\Controllers\Api\GalleryController;
@@ -82,6 +83,10 @@ Route::prefix('v1')->group(function () {
 
     Route::get('/products/{id}/photos/{serial?}.webp', [ProductController::class, 'streamPhoto'])->name('product.photo.stream');
     
+    Route::get('/equipment-categories', [EquipmentCategoryController::class, 'index']);
+    Route::get('/equipment-categories/{id}/image.webp', [EquipmentCategoryController::class, 'streamImage'])
+        ->name('equipment-categories.streamImage');
+
     // Route::get('/equipments', [EquipmentController::class, 'index']);
     Route::get('/equipments/{slug}', [EquipmentController::class, 'show']);
     // Route::get('/latest/equipments', [EquipmentController::class, 'latestEquipments']);
