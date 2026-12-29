@@ -46,6 +46,8 @@ trait HasHistories
             'password',
             'remember_token',
             'email_verified_at',
+            'photos',
+            'image',
         ];
     }
 }

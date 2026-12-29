@@ -48,13 +48,16 @@ class ProductController extends Controller
 
         $product = Product::create(
             $this->getValidatedData($request)
+            + $this->getHomepageData($request)
             + $this->getPhotosData($request)
             + $this->getSpecificationData($request)
         );
 
-        $product->industries()->sync($request->industry_ids);
+        $product->industries()->sync($request->industry_ids ?? []);
 
-        return to_route('dashboard.products.show', $product->id);
+        return to_route('dashboard.products.index', [
+            'product' => $product->id,
+        ])->with('message', 'Product created successfully.');
     }
 
     /**
@@ -95,16 +98,17 @@ class ProductController extends Controller
         // return $this->getValidatedData($request, $product->id);
 
         $product->update(
-            $this->getValidatedData($request, $product->id) 
+            $this->getValidatedData($request, $product->id)
+            + $this->getHomepageData($request)
             + $this->getPhotosData($request, $product->photos)
             + $this->getSpecificationData($request, $product->specifications)
         );
 
-        $product->industries()->sync($request->industry_ids);
+        $product->industries()->sync($request->industry_ids ?? []);
 
-        // return $product;
-
-        return to_route('dashboard.products.show', $product->id);
+        return to_route('dashboard.products.index', [
+            'product' => $product->id,
+        ])->with('message', 'Product updated successfully.');
     }
 
     /**
@@ -145,7 +149,7 @@ class ProductController extends Controller
 
     protected function getValidatedData($request, $id = '')
     {
-        return $request->validate([
+        $validated = $request->validate([
             "name" => "required|string",
             "slug" => [
                 'required',
@@ -157,16 +161,38 @@ class ProductController extends Controller
             "industry_ids.*" => "exists:App\Models\Industry,id",
             "description" => "",
             "body" => "",
+            "is_featured" => "nullable|boolean",
+            "featured_order" => "nullable|integer|min:0",
         ]);
+
+        unset($validated['industry_ids'], $validated['is_featured'], $validated['featured_order']);
+
+        return $validated;
+    }
+
+    protected function getHomepageData($request): array
+    {
+        $isFeatured = $request->boolean('is_featured');
+
+        return [
+            'is_featured' => $isFeatured,
+            'featured_order' => $isFeatured ? (int) $request->input('featured_order', 0) : 0,
+        ];
     }
 
     protected function getPhotosData($request, $photos = [])
     {
+        $photos = is_array($photos) ? $photos : [];
+
         if(!$request->hasFile('photos')) {
-            return [];  
+            return [];
         }
 
         foreach($request->file('photos') as $index => $file) {
+            if(!$file || !$file->isValid()) {
+                continue;
+            }
+
             $image = Image::read($file);
 
             $photos[$index] = $image->scale(720)->toWebp()->toDataUri();

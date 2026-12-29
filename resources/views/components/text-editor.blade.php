@@ -1,6 +1,6 @@
 @props(['name', 'value' => ''])
 
-<div x-data="textEditor('{{ $value }}')" class="w-full __editor__">
+<div x-data="textEditor(@js($value ?? ''))" class="w-full __editor__">
     <!-- Toolbar -->
     <div
         class="flex items-center gap-2 bg-gray-100 border border-gray-300 rounded-t-md px-2 py-1"
@@ -142,7 +142,7 @@
     ></div>
 
     <!-- Hidden Input -->
-    <input type="hidden" name="{{ $name }}" :value="content" />
+    <input type="hidden" name="{{ $name }}" value="{{ $value }}" :value="content" />
 </div>
 
 <script>
@@ -230,7 +230,8 @@
                 };
             },
             init() {
-                this.$refs.editor.innerHTML = this.content;
+                this.$refs.editor.innerHTML = this.content || "";
+                this.updateInput();
                 this.updateActiveCommands();
                 document.addEventListener("selectionchange", () => {
                     this.updateActiveCommands();

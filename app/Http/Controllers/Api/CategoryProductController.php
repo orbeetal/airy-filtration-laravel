@@ -16,7 +16,7 @@ class CategoryProductController extends Controller
     public function categoryProducts(Request $request, $category_slug)
     {
         $skip = (int) ($request->skip ?? 0);
-        $take = (int) ($request->take ?? 10);
+        $take = (int) ($request->take ?? 100);
 
         $category = Category::query()
             ->with('subcategories')
@@ -51,7 +51,9 @@ class CategoryProductController extends Controller
                     'name',
                     'photos',
                     'description',
+                    'updated_at',
                 ])
+                ->orderBy('id')
                 ->skip($skip)
                 ->take($take)
                 ->get();

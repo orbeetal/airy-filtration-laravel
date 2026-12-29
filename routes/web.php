@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\EquipmentCategoryController;
+use App\Http\Controllers\Admin\HomepageProductController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\EquipmentController;
 use App\Http\Controllers\Admin\IndustryController;
@@ -38,6 +39,8 @@ Route::prefix('dashboard')->middleware(['auth', 'verified'])->group(function () 
 
         Route::resource('/categories', CategoryController::class);
         Route::resource('/industries', IndustryController::class);
+        Route::get('/homepage-products', [HomepageProductController::class, 'edit'])->name('products.homepage');
+        Route::put('/homepage-products', [HomepageProductController::class, 'update'])->name('products.homepage.update');
         Route::resource('/products', ProductController::class);
         Route::resource('/equipment-categories', EquipmentCategoryController::class);
         Route::resource('/equipments', EquipmentController::class);

@@ -14,7 +14,7 @@ class IndustryProductController extends Controller
     public function industryProducts(Request $request, $industry_slug)
     {
         $skip = (int) ($request->skip ?? 0);
-        $take = (int) ($request->take ?? 10);
+        $take = (int) ($request->take ?? 100);
 
         $industry = Industry::query()
             ->where('slug', $industry_slug)
@@ -51,7 +51,9 @@ class IndustryProductController extends Controller
                     'name',
                     'photos',
                     'description',
+                    'updated_at',
                 ])
+                ->orderBy('id')
                 ->skip($skip)
                 ->take($take)
                 ->get();

@@ -35,6 +35,7 @@ class ProductController extends Controller
                     'category_id',
                     'photos',
                     'description',
+                    'updated_at',
                 ])
                 ->with('category')
                 ->skip($skip)
@@ -110,8 +111,10 @@ class ProductController extends Controller
                     'category_id',
                     'photos',
                     'description',
+                    'updated_at',
                 ])
                 ->with(['category', 'industries'])
+                ->orderBy('id')
                 ->skip($skip)
                 ->take($take)
                 ->get();
@@ -122,6 +125,34 @@ class ProductController extends Controller
             'skip'      => $skip,
             'take'      => $take,
             'products'  => $total ? ProductResource::collection($products) : [],
+        ];
+    }
+
+    public function homepageProducts()
+    {
+        $query = Product::query()
+            ->select([
+                'id',
+                'slug',
+                'name',
+                'category_id',
+                'photos',
+                'description',
+                'is_featured',
+                'featured_order',
+                'updated_at',
+            ])
+            ->with(['category']);
+
+        $featured = (clone $query)->featured()->get();
+
+        $products = $featured->isNotEmpty()
+            ? $featured
+            : $query->orderBy('id')->get();
+
+        return [
+            'total'     => $products->count(),
+            'products'  => ProductResource::collection($products),
         ];
     }
 
@@ -145,6 +176,7 @@ class ProductController extends Controller
                 'products.category_id',
                 'products.photos',
                 'products.description',
+                'products.updated_at',
             ])
             ->with('category')
             ->join(
@@ -172,6 +204,7 @@ class ProductController extends Controller
                 'photos',
                 'description',
                 'category_id',
+                'updated_at',
             ])
             ->inRandomOrder()
             ->take(10)
@@ -220,6 +253,7 @@ class ProductController extends Controller
                     'name',
                     'photos',
                     'description',
+                    'updated_at',
                 ])
                 ->skip($skip)
                 ->take($take)

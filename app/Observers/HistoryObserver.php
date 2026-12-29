@@ -49,13 +49,19 @@ class HistoryObserver
 
     public function saveHistory($model, $event)
     {
-        return $model->morphMany(History::class, 'model')->create([
-            'message'       => $event,
-            'changes'       => $model->getModelChanges(),
-            'user_id'       => static::getUserId(),
-            'ip_address'    => request()->ip(),
-            'user_agent'    => request()->userAgent(),
-        ]);
+        try {
+            return $model->morphMany(History::class, 'model')->create([
+                'message'       => $event,
+                'changes'       => $model->getModelChanges(),
+                'user_id'       => static::getUserId(),
+                'ip_address'    => request()->ip(),
+                'user_agent'    => request()->userAgent(),
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+
+            return null;
+        }
     }
 
     public static function getUserId()

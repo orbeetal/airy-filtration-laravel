@@ -138,11 +138,17 @@ class EquipmentController extends Controller
 
     protected function getPhotosData($request, $photos = [])
     {
+        $photos = is_array($photos) ? $photos : [];
+
         if(!$request->hasFile('photos')) {
-            return [];  
+            return [];
         }
 
         foreach($request->file('photos') as $index => $file) {
+            if(!$file || !$file->isValid()) {
+                continue;
+            }
+
             $image = Image::read($file);
 
             $photos[$index] = $image->scale(720)->toWebp()->toDataUri();

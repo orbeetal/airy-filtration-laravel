@@ -25,7 +25,16 @@ class Product extends Model
     protected $casts = [
         "photos" => "array",
         "specifications" => "json",
+        "is_featured" => "boolean",
+        "featured_order" => "integer",
     ];
+
+    public function scopeFeatured($query)
+    {
+        return $query->where('is_featured', true)
+            ->orderBy('featured_order')
+            ->orderBy('id');
+    }
 
     protected function slug(): Attribute
     {

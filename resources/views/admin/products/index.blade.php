@@ -4,17 +4,38 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ __('Product List') }}
             </h2>
-            <a
-                href="{{ route('dashboard.products.create') }}"
-                class="px-4 py-1 border rounded-lg cursor-pointer border-brand-primary text-brand-primary bg-white hover:text-white hover:bg-brand-primary"
-            >
-                New Product
-            </a>
+            <div class="flex gap-2">
+                <a
+                    href="{{ route('dashboard.products.homepage') }}"
+                    class="px-4 py-1 border rounded-lg cursor-pointer border-brand-secondary text-brand-secondary bg-white hover:text-white hover:bg-brand-secondary"
+                >
+                    Homepage Products
+                </a>
+                <a
+                    href="{{ route('dashboard.products.create') }}"
+                    class="px-4 py-1 border rounded-lg cursor-pointer border-brand-primary text-brand-primary bg-white hover:text-white hover:bg-brand-primary"
+                >
+                    New Product
+                </a>
+            </div>
         </div>
     </x-slot>
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            @if(session('message'))
+            <div
+                id="session_message"
+                class="text-center mb-6 md:text-xl text-green-600"
+            >
+                {{ session('message') }}
+                <script>
+                    setTimeout(() => {
+                        document.getElementById('session_message')?.remove();
+                    }, 3000);
+                </script>
+            </div>
+            @endif
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg overflow-x-auto">
                 <table class="w-full table table-auto min-w-max">
                     <thead>
@@ -23,6 +44,7 @@
                             <th class="text-left">Category</th>
                             <th class="text-left">Industry</th>
                             <th class="text-left">Product Name</th>
+                            <th class="text-center">Homepage</th>
                             <th class="text-center">Action</th>
                         </tr>
                     </thead>
@@ -46,6 +68,15 @@
                             </td>
                             <td class="text-left">
                                 {{ $product->name }}
+                            </td>
+                            <td class="text-center">
+                                @if($product->is_featured)
+                                <span class="px-2 py-1 rounded bg-green-100 text-green-700 text-sm">
+                                    Yes{{ $product->featured_order ? ' · ' . $product->featured_order : '' }}
+                                </span>
+                                @else
+                                <span class="text-gray-400 text-sm">No</span>
+                                @endif
                             </td>
                             <td class="text-center">
                                 {{-- <a href="{{ route('dashboard.products.show', $product->id) }}">Show</a> --}}

@@ -25,7 +25,7 @@
             @foreach($categories as $category)
             <option 
                 value="{{ $category->id }}" 
-                @selected((old('category') ?? ($product->category_id ?? '')) == $category->id)
+                @selected((old('category_id') ?? ($product->category_id ?? '')) == $category->id)
             >
                 {{ $category->name }}
             </option>
@@ -34,7 +34,7 @@
                 @foreach($category->subcategories as $subcategory)
                 <option 
                     value="{{ $subcategory->id }}" 
-                    @selected((old('category') ?? ($product->category_id ?? '')) == $subcategory->id)
+                    @selected((old('category_id') ?? ($product->category_id ?? '')) == $subcategory->id)
                 >
                     [Sub:] {{ $subcategory->name }}
                 </option>
@@ -61,10 +61,41 @@
         @enderror
     </div>
 
+    <!-- Homepage visibility -->
+    <div class="col-span-6">
+        <label class="flex items-center gap-2 text-sm font-medium text-gray-700 mt-7">
+            <input
+                type="checkbox"
+                name="is_featured"
+                value="1"
+                class="rounded border-gray-300"
+                @checked(old('is_featured', $product->is_featured))
+            >
+            Show on homepage
+        </label>
+        @error('is_featured')
+        <div class="text-red-500 mt-1">{{ $message }}</div>
+        @enderror
+    </div>
+    <div class="col-span-6">
+        <label for="featured_order" class="block text-sm font-medium text-gray-700">Homepage order</label>
+        <input
+            value="{{ old('featured_order') ?? ($product->featured_order ?? 0) }}"
+            type="number"
+            min="0"
+            id="featured_order"
+            name="featured_order"
+            class="mt-1 p-2 w-full border border-gray-300 rounded-md"
+        >
+        @error('featured_order')
+        <div class="text-red-500 mt-1">{{ $message }}</div>
+        @enderror
+    </div>
+
     <!-- Description -->
     <div class="col-span-full">
         <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
-        <textarea name="description" class="w-full min-h-40 rounded-lg">{{ $product->description }}</textarea>
+        <textarea name="description" class="w-full min-h-40 rounded-lg">{{ old('description') ?? $product->description }}</textarea>
         @error('description')
         <div class="text-red-500 mt-1">{{ $message }}</div>
         @enderror
@@ -86,7 +117,7 @@
     <!-- Body -->
     <div class="col-span-full">
         <label for="body" class="block text-sm font-medium text-gray-700">Details</label>
-        <x-text-editor name="body" :value="$product->body" />
+        <x-text-editor name="body" :value="old('body', $product->body)" />
         @error('body')
         <div class="text-red-500 mt-1">{{ $message }}</div>
         @enderror

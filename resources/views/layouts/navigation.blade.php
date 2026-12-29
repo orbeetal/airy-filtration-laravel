@@ -15,8 +15,11 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('dashboard.products.index')" :active="request()->routeIs('dashboard.products.*')">
+                    <x-nav-link :href="route('dashboard.products.index')" :active="request()->routeIs('dashboard.products.index') || request()->routeIs('dashboard.products.create') || request()->routeIs('dashboard.products.edit')">
                         {{ __('Products') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('dashboard.products.homepage')" :active="request()->routeIs('dashboard.products.homepage')">
+                        {{ __('Homepage Products') }}
                     </x-nav-link>
                     <!-- <x-nav-link :href="route('dashboard.blogs.index')" :active="request()->routeIs('dashboard.blogs.*')">
                         {{ __('Blog') }}
@@ -82,8 +85,11 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('dashboard.products.index')" :active="request()->routeIs('dashboard.products.*')">
+            <x-responsive-nav-link :href="route('dashboard.products.index')" :active="request()->routeIs('dashboard.products.index') || request()->routeIs('dashboard.products.create') || request()->routeIs('dashboard.products.edit')">
                 {{ __('Products') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('dashboard.products.homepage')" :active="request()->routeIs('dashboard.products.homepage')">
+                {{ __('Homepage Products') }}
             </x-responsive-nav-link>
             <!-- <x-responsive-nav-link :href="route('dashboard.blogs.index')" :active="request()->routeIs('dashboard.blogs.*')">
                 {{ __('Blog') }}
